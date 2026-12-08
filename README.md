@@ -16,9 +16,7 @@ TypeScript/Node and shell. My work sits where model behaviour meets real systems
 an attacker reads it, routing across providers, keeping agent context small, remembering what matters, and
 making autonomous agents safe to leave running.
 
-## Flagship repositories
-
-### [Shengcun](https://github.com/Shengcun-Scanner/shengcun-showcase) — defensive OpSec engine
+## Flagship: [Shengcun](https://github.com/Shengcun-Scanner/shengcun-showcase) — defensive OpSec engine
 
 > The best thing I have built. One standard-library Python engine that audits code the way an attacker reads
 > it, and then probes a live target in the other direction.
@@ -38,102 +36,116 @@ In development: the public showcase is [Shengcun-Scanner/shengcun-showcase](http
 a lite edition is being cut for release under **AGPL-3.0**, and the full edition will launch as a proprietary SaaS.
 `Python` `AST` `Taint` `SARIF` `CycloneDX` `Git Hooks` `OpSec`
 
-### [rust-graph](https://github.com/ronisaguey-ux/rust-graph) — code knowledge graph, zero crates
+---
 
-A knowledge graph for **45 languages** in one static binary, written against the Rust standard library alone:
-no parser library, no `serde`, no `regex` — the SHA-256, the JSON writer and the lexer all live in the repo.
-Deterministic to the byte, memory bounded by spooling facts to disk, every edge labelled `EXTRACTED` or
-`INFERRED`, and ambiguity reported as `unresolved` instead of guessed. Coverage is measured per file rather than
-claimed, with each remaining fallback logged against a reproduction.
+## By category
+
+### 🛡️ Security & DevSecOps
+
+**[secret-condom](https://github.com/ronisaguey-ux/secret-condom)** — the local agent vault. The agent never
+touches a real key: it holds a dummy (`sc_FK_…`), sends it to a loopback proxy, and the proxy swaps in the real
+credential on the way out. AES-GCM vault, Argon2id-derived key, per-request host allowlist. A leaked dummy is
+worthless anywhere except this machine. `Python` `AES-GCM` `Proxy` `MCP`
+
+**[commit-condom](https://github.com/ronisaguey-ux/commit-condom)** — the gate before the push. Commit size, file
+count and secret patterns checked behind a credential-isolating proxy, so a runaway agent cannot publish a
+4,000-file commit or a live key. Found and fixed a silent failure in the original where every default secret
+pattern was skipped: a gate that inspected nothing and passed everything. `TypeScript` `git hooks`
+
+### 🤖 Agent tooling
+
+**[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** — append-only agent memory injected into every
+turn while protecting the provider's prefix cache. One terse fact per line, never rewritten in place, with a hard
+token budget at write time and a renderer that is byte-stable across sessions. `TypeScript` `JSONL` `Prompt Caching`
+
+**[tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor)** — thousands of MCP tool schemas
+compressed into short, titled definitions behind a searchable index, with the full schema fetched only when a tool
+is actually called. 90 %+ token reduction and fewer hallucinated tool calls. `TypeScript` `MCP`
+
+**[token-condom](https://github.com/ronisaguey-ux/token-condom)** — deterministic write-time output compressor.
+Collapses repetitive logs, diffs and JSON before they enter the window, so the cached prefix stays byte-exact and
+cache-miss cost does not compound. `TypeScript` `Prompt Caching`
+
+**[anti-spiral](https://github.com/ronisaguey-ux/anti-spiral)** — catches a genuine reasoning loop while it is
+being generated and aborts the turn. One measured case ran 26,669 characters of the same two lines repeated 1,006
+times; it cuts at a few hundred characters instead. `TypeScript` `opencode plugin`
+
+**[wake-condom](https://github.com/ronisaguey-ux/wake-condom)** — everything that wakes an agent in one repo: the
+Telegram wake path, the budget tool, the watchers. No wake may exceed 200 tokens, enforced at creation and
+re-checked before firing, because every wake is a full-context turn. `Python` `systemd` `Telegram`
+
+**[AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator)** — multi-lane autonomous fix
+executor: audit plans into disjoint-file batches, parallel LLM lanes with failover, byte-exact edits, in-process
+verification, three-tier escalation for stalled steps. `Python`
+
+**[routine-mcp](https://github.com/ronisaguey-ux/routine-mcp)** — self-crystallising routine arsenal over MCP:
+verified scripts become permanent typed tools, and a compaction publishes new titles without paying a mid-session
+prefix-cache rebuild. Python and Go, stdlib only. `Python` `Go` `MCP`
+
+**[webchat-to-api-harness](https://github.com/ronisaguey-ux/webchat-to-api-harness)** — OpenAI/Anthropic-compatible
+HTTP API backed by a real webchat session, with full file and bash tool calling, so Aider, LiteLLM or Claude Code
+can drive a session you own. `Node` `Puppeteer`
+
+**[Laya-jev-mcp](https://github.com/ronisaguey-ux/Laya-jev-mcp)** — calibrated probabilities for an agent's own
+decisions plus an `act`/`escalate` gate, so a 51/49 guess is refused instead of acted on. `Python` `MCP`
+
+**[context-rot-detector](https://github.com/ronisaguey-ux/context-rot-detector)** — live context-degradation
+telemetry: 15 behavioural signals and the mathematical compaction knee, so compaction fires at the right token
+instead of the wrong one. `Python` `DuckDB`
+
+**[DriftClean](https://github.com/ronisaguey-ux/DriftClean)** — intercepts a model's reasoning stream and scores it
+for refusal, fake compliance and off-task drift before emitting an event. `Python`
+
+### ⚙️ Systems & developer tooling
+
+**[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** — a code knowledge graph for **45 languages** in one
+static binary, written against the Rust standard library alone: no parser library, no `serde`, no `regex` — the
+SHA-256, the JSON writer and the lexer all live in the repo. Deterministic to the byte, memory bounded by spooling
+facts to disk, every edge labelled `EXTRACTED` or `INFERRED`, ambiguity reported as `unresolved` instead of
+guessed. Coverage is measured per file with each fallback logged against a reproduction.
 `Rust` `Lexer` `Code Graph` `Zero Dependencies`
 
-### [memory-condom](https://github.com/ronisaguey-ux/memory-condom) — agent memory without cache misses
+**[free-ai](https://github.com/ronisaguey-ux/free-ai)** — one local endpoint in front of 50+ models across 10
+providers, ranked fallback, linear per-model cooldown, zero dependencies. `Node` `LLM Routing`
 
-Append-only memory store injected into every agent turn while protecting the provider's prefix cache. One terse
-fact per line, never rewritten in place, with a hard token budget enforced at write time and a renderer that is
-byte-stable across sessions. Editing a heading or re-ordering a section costs a full prefix rebuild; this does
-not do that.
-`TypeScript` `JSONL` `Prompt Caching` `MCP`
+### 💼 SaaS & products
 
-### [secret-condom](https://github.com/ronisaguey-ux/secret-condom) — the local agent vault
+**[Helpotron](https://github.com/ronisaguey-ux/Helpotron)** — a multi-tenant AI study workspace I built and ran with
+real users, then parked rather than launch: course material in, plans, questions and graded answers out, per
+student isolation and metered usage. The honest version is shipped, used, not launched.
+`Python` `FastAPI` `React 19` `SQLite WAL`
 
-The agent never touches a real key. It holds a dummy (`sc_FK_…`), sends it to a loopback proxy, and the proxy
-swaps it for the real credential on the way out — per-request host allowlist, AES-GCM vault, Argon2id-derived
-key. A leaked dummy is worthless anywhere except this machine.
-`Python` `AES-GCM` `Argon2id` `Proxy` `MCP`
+**[T2B](https://github.com/ronisaguey-ux/T2B)** — autonomous permit-data lead qualification for trade contractors:
+municipal ETL, Twilio and Telegram conversational loops, a paywalled contractor portal with instant unlock and
+Stripe credits. `Python` `FastAPI` `PostgreSQL` `Twilio`
 
-### [tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor) — 1,300 tools, one index
+**[ged-practice-exam-gui](https://github.com/ronisaguey-ux/ged-practice-exam-gui)** — a local GED practice exam and
+tutor: a study agent that explains every answer and tracks what you keep missing. `Python`
 
-Cuts prompt cost for tool-heavy agents: thousands of MCP tool schemas are compressed into short, titled
-functional definitions behind a searchable index, and the full schema is fetched only when a tool is actually
-called. Measured at 90 %+ token reduction with fewer hallucinated tool calls.
-`TypeScript` `MCP` `Prompt Caching`
+**[lablens](https://github.com/ronisaguey-ux/lablens)** — photograph a lab report, get out-of-range values explained
+in plain English and grounded in reference ranges. `Python` `OCR`
 
-### [commit-condom](https://github.com/ronisaguey-ux/commit-condom) — the gate before the push
+### 📈 Trading & fintech engineering
 
-Pre-push policy gate for coding agents: commit size, file count and secret patterns checked behind a
-credential-isolating proxy, so a runaway agent cannot publish a 4,000-file commit or a live key. Found and fixed
-a silent failure in the original where every default secret pattern was skipped — a gate that inspected nothing
-and passed everything.
-`TypeScript` `git hooks` `Security`
-
-### [anti-spiral](https://github.com/ronisaguey-ux/anti-spiral) — kill reasoning loops mid-stream
-
-Catches a genuine reasoning loop while it is being generated and aborts the turn: the same line restated instead
-of progress, cut at a few hundred characters instead of tens of thousands. One measured case ran 26,669
-characters of the same two lines repeated 1,006 times. Ordinary prose, code, logs and tables are left alone.
-`TypeScript` `opencode plugin`
-
-### [wake-condom](https://github.com/ronisaguey-ux/wake-condom) — every agent wake, one budget
-
-Everything that wakes an OpenCode agent — the Telegram wake path, the budget tool, the watchers — in one repo.
-No wake message may exceed 200 tokens, enforced at creation and re-checked before firing, because every wake is
-a full-context turn paid for in uncached input.
-`Python` `systemd` `Telegram`
-
-### [AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator) — parallel fix lanes
-
-Multi-lane autonomous fix-executor: parses audit plans into disjoint-file batches, drives parallel LLM lanes
-with failover, applies byte-exact edits, verifies in-process, and escalates stalled steps through a three-tier
-solver.
-`Python`
-
-### [oculus-lite](https://github.com/ronisaguey-ux/oculus-lite) — the engineering half of a trading system
-
-Published on purpose, cut from the private engine: price/time matching core, strict order lifecycle with venue
-emulation and reconciliation, risk gating (position, exposure, daily loss, order rate, kill switch), a
-bar-by-bar backtester reporting Sharpe, drawdown, win rate and expectancy, a paper trader by default and a live
-path that aborts without explicit flags and credentials, and a Flutter dashboard over the ledger. It ships as a
-resume piece and is explicitly untested as a trading system.
+**[oculus-lite](https://github.com/ronisaguey-ux/oculus-lite)** — the engineering half of a trading system, published
+on purpose and cut from the private engine: price/time matching core, strict order lifecycle with venue emulation
+and reconciliation, risk gating (position, exposure, daily loss, order rate, kill switch), a backtester reporting
+Sharpe, drawdown, win rate and expectancy, paper trading by default, and a live path that aborts without explicit
+flags. Ships as a resume piece and is explicitly untested as a trading system.
 `Rust` `Event-Driven` `Backtesting` `Risk` `Flutter`
 
-## Also public
+**[crypto-experiment](https://github.com/ronisaguey-ux/crypto-experiment)** — testing whether aggregated
+copy-trading signals from a public ledger can produce persistent edge. Paper-first, monitoring before capital.
+`Python`
 
-- [token-condom](https://github.com/ronisaguey-ux/token-condom): deterministic write-time tool-output compressor that
-  collapses repetitive logs, diffs and JSON before they enter the window, so the cached prefix stays byte-exact.
-- [context-rot-detector](https://github.com/ronisaguey-ux/context-rot-detector): live context-degradation telemetry —
-  15 behavioural signals and the mathematical compaction knee, so compaction fires at the right token.
-- [webchat-to-api-harness](https://github.com/ronisaguey-ux/webchat-to-api-harness): OpenAI/Anthropic-compatible API
-  backed by a real webchat session, with full file and bash tool calling, so Aider, LiteLLM or Claude Code can drive a
-  session you own.
-- [routine-mcp](https://github.com/ronisaguey-ux/routine-mcp): self-crystallising routine arsenal over MCP — verified
-  scripts become permanent typed tools without paying a mid-session cache rebuild. Python and Go, stdlib only.
-- [free-ai](https://github.com/ronisaguey-ux/free-ai): one local endpoint in front of 50+ models across 10 providers,
-  ranked fallback, linear per-model cooldown, zero dependencies.
-- [Laya-jev-mcp](https://github.com/ronisaguey-ux/Laya-jev-mcp): calibrated probabilities for an agent's own decisions,
-  with an `act`/`escalate` gate, so a 51/49 guess is refused instead of acted on.
-- [DriftClean](https://github.com/ronisaguey-ux/DriftClean): intercepts a model's reasoning stream and scores it for
-  refusal, fake compliance and off-task drift before emitting an event.
-- [Helpotron](https://github.com/ronisaguey-ux/Helpotron): a multi-tenant AI study workspace I built, ran with real
-  users, and parked rather than launch — shipped, used, not launched.
-- [T2B](https://github.com/ronisaguey-ux/T2B): autonomous permit-data lead qualification for trade contractors —
-  ETL, Twilio/Telegram conversational loops, paywalled portal, Stripe credits.
-- [opencv-agentic-inspector](https://github.com/ronisaguey-ux/opencv-agentic-inspector): YOLOv10 ONNX defect detection
-  with a reasoning layer that weighs an isolated blemish against a repeated fault trend.
-- [lablens](https://github.com/ronisaguey-ux/lablens): photograph a lab report, get out-of-range values explained in
-  plain English and grounded in reference ranges.
+### 🧪 Hackathon builds & experiments
+
+- [aml-hackathon](https://github.com/ronisaguey-ux/aml-hackathon): AxiomMem, a competition memory engine (FastAPI,
+  SQLite WAL, embeddings) verified end to end against a live competition API.
+- [opencv-agentic-inspector](https://github.com/ronisaguey-ux/opencv-agentic-inspector): YOLOv10 ONNX defect
+  detection with a reasoning layer that weighs an isolated blemish against a repeated fault trend.
 - [devpost-radar](https://github.com/ronisaguey-ux/devpost-radar): finds which open hackathons a given person is
-  actually eligible to enter, by reading the rules page instead of the eligibility summary.
+  actually eligible to enter, by reading the rules page rather than the summary.
 
 ## What I run daily
 
