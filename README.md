@@ -40,7 +40,7 @@ a lite edition is being cut for release under **AGPL-3.0**, and the full edition
 
 ## By category
 
-### 🛡️ Security & DevSecOps
+### Security & DevSecOps
 
 **[secret-condom](https://github.com/ronisaguey-ux/secret-condom)** — the local agent vault. The agent never
 touches a real key: it holds a dummy (`sc_FK_…`), sends it to a loopback proxy, and the proxy swaps in the real
@@ -52,7 +52,7 @@ count and secret patterns checked behind a credential-isolating proxy, so a runa
 4,000-file commit or a live key. Found and fixed a silent failure in the original where every default secret
 pattern was skipped: a gate that inspected nothing and passed everything. `TypeScript` `git hooks`
 
-### 🤖 Agent tooling
+### Agent tooling
 
 **[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** — append-only agent memory injected into every
 turn while protecting the provider's prefix cache. One terse fact per line, never rewritten in place, with a hard
@@ -96,7 +96,7 @@ instead of the wrong one. `Python` `DuckDB`
 **[DriftClean](https://github.com/ronisaguey-ux/DriftClean)** — intercepts a model's reasoning stream and scores it
 for refusal, fake compliance and off-task drift before emitting an event. `Python`
 
-### ⚙️ Systems & developer tooling
+### Systems & developer tooling
 
 **[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** — a code knowledge graph for **45 languages** in one
 static binary, written against the Rust standard library alone: no parser library, no `serde`, no `regex` — the
@@ -108,7 +108,7 @@ guessed. Coverage is measured per file with each fallback logged against a repro
 **[free-ai](https://github.com/ronisaguey-ux/free-ai)** — one local endpoint in front of 50+ models across 10
 providers, ranked fallback, linear per-model cooldown, zero dependencies. `Node` `LLM Routing`
 
-### 💼 SaaS & products
+### SaaS & products
 
 **[Helpotron](https://github.com/ronisaguey-ux/Helpotron)** — a multi-tenant AI study workspace I built and ran with
 real users, then parked rather than launch: course material in, plans, questions and graded answers out, per
@@ -125,7 +125,7 @@ tutor: a study agent that explains every answer and tracks what you keep missing
 **[lablens](https://github.com/ronisaguey-ux/lablens)** — photograph a lab report, get out-of-range values explained
 in plain English and grounded in reference ranges. `Python` `OCR`
 
-### 📈 Trading & fintech engineering
+### Trading & fintech engineering
 
 **[oculus-lite](https://github.com/ronisaguey-ux/oculus-lite)** — the engineering half of a trading system, published
 on purpose and cut from the private engine: price/time matching core, strict order lifecycle with venue emulation
@@ -138,7 +138,7 @@ flags. Ships as a resume piece and is explicitly untested as a trading system.
 copy-trading signals from a public ledger can produce persistent edge. Paper-first, monitoring before capital.
 `Python`
 
-### 🧪 Hackathon builds & experiments
+### Hackathon builds & experiments
 
 - [aml-hackathon](https://github.com/ronisaguey-ux/aml-hackathon): AxiomMem, a competition memory engine (FastAPI,
   SQLite WAL, embeddings) verified end to end against a live competition API.
