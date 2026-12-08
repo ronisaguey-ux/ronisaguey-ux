@@ -6,7 +6,7 @@ compression, agent memory, and the control plane that keeps autonomous agents ob
 <div align="center">
 
 [![Projects](https://img.shields.io/badge/Projects-41-16181d?style=flat-square)](https://github.com/ronisaguey-ux?tab=repositories)
-[![Focus](https://img.shields.io/badge/Focus-Security%20tooling%20%C2%B7%20Agent%20infrastructure-1a56db?style=flat-square)](#flagship-repositories)
+[![Focus](https://img.shields.io/badge/Focus-Security%20tooling%20%C2%B7%20Agent%20infrastructure-1a56db?style=flat-square)](#by-category)
 [![Resume](https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-92400e?style=flat-square)](./Roni-Saguey-Resume.pdf)
 
 </div>
