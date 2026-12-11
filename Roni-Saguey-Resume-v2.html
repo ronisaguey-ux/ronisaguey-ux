@@ -49,23 +49,79 @@
 <body>
 
 <header>
-  <h1>Roni Saguey</h1>
-  <div class="role">Software Engineer — backend services, APIs, automation, scrapers, agent infrastructure</div>
-  <div class="contact">github.com/ronisaguey-ux  ·  roni.saguey@gmail.com  ·  South Florida, US (GMT-4)</div>
+  <h1>Tomer Saguey</h1>
+  <div class="role">Software Engineer — security tooling, backend services, APIs, automation, agent infrastructure</div>
+  <div class="contact">rs-systems-web.com  ·  business@rs-systems-web.com  ·  github.com/ronisaguey-ux  ·  South Florida, US (GMT-4)</div>
 </header>
 
 <section>
   <h2>Summary</h2>
   <p class="summary">
-    Self-taught software engineer building backend services, REST APIs, browser and data-pipeline automation,
-    and agent infrastructure across Python, JavaScript/Node.js, and Linux/systemd. Ship end-to-end —
-    architecture, implementation, tests, documentation, and deployment. 40 repositories total (28 public)
-    at github.com/ronisaguey-ux, plus multiple applied engineering competition entries.
+    Self-taught engineer building security tooling and the platforms AI agents run inside, plus backend services,
+    REST APIs, browser and data-pipeline automation across Python, Rust, JavaScript/Node.js and Linux/systemd.
+    Ship end-to-end — architecture, implementation, tests, documentation, deployment, handover. 41 public
+    repositories at rs-systems-web.com, plus multiple applied engineering competition entries.
   </p>
 </section>
 
 <section>
   <h2>Selected Projects</h2>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">Shengcun — Defensive OpSec Engine</span>
+      <span class="proj-meta">Flagship · github.com/Shengcun-Scanner/shengcun-showcase</span>
+    </div>
+    <div class="stack">Python · AST + taint analysis · SARIF 2.1.0 · CycloneDX · zero runtime dependencies</div>
+    <ul>
+      <li>One standard-library engine that audits a codebase the way an attacker reads it: secret detection,
+          AST and taint analysis source-to-sink, Kubernetes and CI manifests, supply-chain pins and
+          model-weight deserialization. 35 scanner domains, 150 test files, native SARIF and CycloneDX output,
+          and a pre-push gate that blocks a commit before it leaves the machine.</li>
+      <li>Dynamic half replays a page's own forms with marker payloads and judges reflected XSS, encoded
+          reflection, error leakage and blind SQLi, every request scope-checked and rate-limited. 8.3 s over
+          100 Python files vs Bandit 4.1 s and Semgrep 44.6 s on the same corpus.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">rust-graph — Code Knowledge Graph for 45 Languages</span>
+      <span class="proj-meta">Open source · github.com/ronisaguey-ux/rust-graph</span>
+    </div>
+    <div class="stack">Rust · standard library only</div>
+    <ul>
+      <li>Single static binary with no parser crate, no serde, no regex; deterministic to the byte, memory
+          bounded by spooling facts to disk, edges labelled EXTRACTED or INFERRED, ambiguity left unresolved.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">secret-condom &amp; commit-condom — Credential Isolation</span>
+      <span class="proj-meta">Open source · github.com/ronisaguey-ux</span>
+    </div>
+    <div class="stack">Python / TypeScript · AES-GCM · Argon2id · git hooks · loopback proxy</div>
+    <ul>
+      <li>secret-condom: the agent holds a dummy key, a loopback proxy swaps in the real credential on the way
+          out, per-request host allowlist, so a leaked dummy is worthless anywhere except this machine.</li>
+      <li>commit-condom: pre-push gate on commit size, file count and secret patterns behind the same proxy,
+          after fixing a silent failure where every default secret pattern was skipped.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">memory-condom · tool-call-compactor · anti-spiral · wake-condom</span>
+      <span class="proj-meta">Open source · github.com/ronisaguey-ux</span>
+    </div>
+    <div class="stack">TypeScript / Python · MCP · prompt caching</div>
+    <ul>
+      <li>Append-only agent memory that keeps the provider prefix cache stable; thousands of MCP tool schemas
+          compressed behind a searchable index with 90%+ token reduction; a reasoning-loop catcher that cut a
+          26,669-character runaway to a few hundred; every agent wake capped at 200 tokens.</li>
+    </ul>
+  </div>
 
   <div class="proj">
     <div class="proj-head">
