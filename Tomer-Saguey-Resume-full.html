@@ -38,84 +38,100 @@
 <body>
 
 <h1>Tomer Saguey</h1>
-<div class="sub">Full-stack engineer — backends, APIs and the automation that connects them</div>
+<div class="sub">Systems and AI engineer — security tooling and the platforms autonomous agents run inside</div>
 <div class="contact">
-  RS Systems · Hollywood, Georgia, US (Eastern) ·
-  <a href="mailto:roni.saguey@gmail.com">roni.saguey@gmail.com</a> ·
+  RS Systems · Hollywood, Florida, US (Eastern) ·
+  <a href="mailto:business@rs-systems-web.com">business@rs-systems-web.com</a> ·
+  <a href="https://rs-systems-web.com">rs-systems-web.com</a> ·
   <a href="https://github.com/ronisaguey-ux">github.com/ronisaguey-ux</a>
 </div>
 <div class="rule"></div>
 
 <h2>Summary</h2>
-<p>I take a half-built system, a broken integration or an idea that only exists in someone's head and hand back
-something running, documented and theirs to operate. Self-taught engineering across Python and
-Node/TypeScript backends, browser automation for hostile sites, production Linux, macOS and Windows deployments,
-and LLM infrastructure where it earns its place. I work end to end — architecture, implementation, tests,
-deployment, handover — and I ship alone or as the technical lead.</p>
+<p>I build security tooling and the platforms AI agents run inside: an OpSec scanner, LLM routing, context
+compression, agent memory, and the control plane that keeps autonomous agents observable and stoppable. I ship end to
+end — architecture, implementation, tests, deployment, handover — across Python and Node/TypeScript backends, browser
+automation for hostile sites, production Linux, macOS and Windows, and LLM infrastructure where it earns its place.</p>
 
 <h2>Selected Engineering Work</h2>
 
 <div class="job">
-  <div class="top"><span class="name">Webchat-to-API Harness</span><span class="meta">★ 9 · Node.js, Puppeteer/CDP</span></div>
-  <div class="desc">OpenAI- and Anthropic-compatible HTTP APIs in front of a live webchat browser session, with real
-  streaming, provider fallback, and file read/write plus shell command execution routed through the session. Any
-  agentic client — Aider, LiteLLM, Claude Code — drives it unchanged.</div>
-  <a href="https://github.com/ronisaguey-ux/webchat-to-api-harness">github.com/ronisaguey-ux/webchat-to-api-harness</a>
+  <div class="top"><span class="name">Shengcun — defensive OpSec engine</span><span class="meta">Python, AST, taint, SARIF</span></div>
+  <div class="desc">One standard-library Python engine that audits code the way an attacker reads it: high-entropy
+  secret detection, AST and taint analysis from source to sink, container and Kubernetes manifests, CI workflows,
+  supply-chain pins and model-weight deserialization — 35 scanner domains, 150 test files, zero third-party runtime
+  dependencies, native SARIF 2.1.0 and CycloneDX output, and a pre-push gate that blocks a commit before it leaves the
+  machine. The dynamic half replays a page's own forms with marker payloads and judges reflected XSS, encoded
+  reflection, error leakage and blind SQLi, every request scope-checked and rate-limited. Measured 8.3 s over 100
+  Python files against Bandit's 4.1 s and Semgrep's 44.6 s on the same corpus.</div>
+  <a href="https://github.com/Shengcun-Scanner/shengcun-showcase">github.com/Shengcun-Scanner/shengcun-showcase</a>
 </div>
 
 <div class="job">
-  <div class="top"><span class="name">AxiomMem — multi-tenant agent memory</span><span class="meta">Python, FastAPI, SQLite WAL</span></div>
-  <div class="desc">Stateful memory service with embeddings for semantic retrieval and temporal resolution, so a fact
-  keeps the window where it was true instead of being overwritten. Zero-loss retrieval under concurrent writers,
-  verified end to end against a live deployment, public Add/Search API.</div>
-  <a href="https://github.com/ronisaguey-ux/aml-hackathon">github.com/ronisaguey-ux/aml-hackathon</a>
+  <div class="top"><span class="name">rust-graph — code knowledge graph, 45 languages</span><span class="meta">Rust, zero dependencies</span></div>
+  <div class="desc">One static binary written against the Rust standard library alone — no parser library, no serde, no
+  regex. Deterministic to the byte, memory bounded by spooling facts to disk, every edge labelled EXTRACTED or
+  INFERRED, ambiguity reported as unresolved instead of guessed. Coverage measured per file with each fallback logged
+  against a reproduction.</div>
+  <a href="https://github.com/ronisaguey-ux/rust-graph">github.com/ronisaguey-ux/rust-graph</a>
 </div>
 
 <div class="job">
-  <div class="top"><span class="name">Tool-Call Compactor</span><span class="meta">★ 1 · Python, JavaScript, MCP</span></div>
-  <div class="desc">Exposes 1,100+ tool definitions through a searchable index and loads a full schema only when the
-  agent calls that tool — cutting system-prompt input tokens by over 80% depending on how many MCPs are configured.
-  Zero runtime dependencies.</div>
-  <a href="https://github.com/ronisaguey-ux/tool-call-compactor">github.com/ronisaguey-ux/tool-call-compactor</a>
+  <div class="top"><span class="name">secret-condom &amp; commit-condom</span><span class="meta">Python / TypeScript, AES-GCM, git hooks</span></div>
+  <div class="desc">secret-condom: the local agent vault. The agent holds a dummy key (sc_FK_…), sends it to a loopback
+  proxy, and the proxy swaps in the real credential on the way out — AES-GCM vault, Argon2id-derived key, per-request
+  host allowlist, so a leaked dummy is worthless anywhere except this machine. commit-condom: the gate before the push,
+  checking commit size, file count and secret patterns behind the same isolating proxy, after finding and fixing a
+  silent failure where every default secret pattern was skipped.</div>
+  <a href="https://github.com/ronisaguey-ux/secret-condom">secret-condom</a> ·
+  <a href="https://github.com/ronisaguey-ux/commit-condom">commit-condom</a>
 </div>
 
 <div class="job">
-  <div class="top"><span class="name">free-ai — free model access as one local API</span><span class="meta">★ 2 · Node.js, zero deps</span></div>
-  <div class="desc">Aggregates keyless free AI providers behind a single OpenAI-compatible endpoint: ranks providers,
-  rotates keys, applies per-model linear cooldowns on 429/5xx and fails over on its own. Ships MCP tooling over HTTP
-  and stdio.</div>
+  <div class="top"><span class="name">memory-condom, tool-call-compactor, anti-spiral, wake-condom</span><span class="meta">TypeScript / Python, MCP</span></div>
+  <div class="desc">memory-condom: append-only agent memory injected every turn while protecting the provider's prefix
+  cache, one terse fact per line, never rewritten in place, hard token budget at write time. tool-call-compactor:
+  thousands of MCP tool schemas compressed behind a searchable index, full schema fetched only on call, 90%+ token
+  reduction. anti-spiral: catches a reasoning loop mid-generation and aborts the turn — one measured case ran 26,669
+  characters of two repeated lines 1,006 times. wake-condom: every wake path in one repo, capped at 200 tokens.</div>
+  <a href="https://github.com/ronisaguey-ux/memory-condom">memory-condom</a> ·
+  <a href="https://github.com/ronisaguey-ux/tool-call-compactor">tool-call-compactor</a> ·
+  <a href="https://github.com/ronisaguey-ux/anti-spiral">anti-spiral</a> ·
+  <a href="https://github.com/ronisaguey-ux/wake-condom">wake-condom</a>
+</div>
+
+<div class="job">
+  <div class="top"><span class="name">free-ai — free model access as one local API</span><span class="meta">Node.js, zero deps</span></div>
+  <div class="desc">One local endpoint in front of 50+ models across 10 providers: ranked fallback, linear per-model
+  cooldown on 429/5xx, key rotation, zero dependencies, MCP tooling over HTTP and stdio.</div>
   <a href="https://github.com/ronisaguey-ux/free-ai">github.com/ronisaguey-ux/free-ai</a>
 </div>
 
 <div class="job">
-  <div class="top"><span class="name">anti-spiral.js &amp; DriftClean</span><span class="meta">★ 1 / ★ 2 · JavaScript, Python</span></div>
-  <div class="desc">Streaming interceptors for LLM output: anti-spiral detects a repeated sentence mid-stream and
-  aborts the loop (a 26,669-character runaway cut to a few hundred); DriftClean scores a stream for off-task drift
-  and stops it before the tokens are spent.</div>
-  <a href="https://github.com/ronisaguey-ux/anti-spiral.js">github.com/ronisaguey-ux/anti-spiral.js</a> ·
-  <a href="https://github.com/ronisaguey-ux/DriftClean">github.com/ronisaguey-ux/DriftClean</a>
+  <div class="top"><span class="name">Helpotron, T2B, oculus-lite</span><span class="meta">FastAPI, PostgreSQL, Rust</span></div>
+  <div class="desc">Helpotron: multi-tenant AI study workspace run with real users then parked rather than launched,
+  per-student isolation and metered usage. T2B: autonomous permit-data lead qualification with municipal ETL, Twilio
+  and Telegram loops and a Stripe-credit contractor portal. oculus-lite: matching core, order lifecycle with venue
+  emulation and reconciliation, risk gating and kill switch, backtester reporting Sharpe, drawdown, win rate and
+  expectancy; published as a resume piece and explicitly untested as a trading system.</div>
 </div>
 
 <div class="job">
-  <div class="top"><span class="name">commit-condom — credential-isolating push gate</span><span class="meta">★ 1 · JavaScript, git hooks</span></div>
-  <div class="desc">Pre-push policy gate behind a proxy that checks commit size, file count and secret patterns before
-  code leaves the machine, so an agent cannot publish a credential by accident.</div>
-  <a href="https://github.com/ronisaguey-ux/commit-condom">github.com/ronisaguey-ux/commit-condom</a>
+  <div class="top"><span class="name">AI-Coding-Orchestrator &amp; Laya-jev-mcp</span><span class="meta">Python, MCP, Linux process control</span></div>
+  <div class="desc">Orchestrator: multi-lane autonomous fix executor — audit plans into disjoint file batches, parallel
+  lanes with failover, byte-exact edits, in-process verification, three-tier escalation for stalled steps. Laya-jev-mcp:
+  calibrated probabilities for an agent's own decisions plus an act/escalate gate, so a 51/49 guess is refused instead
+  of acted on.</div>
+  <a href="https://github.com/ronisaguey-ux/AI-coding-orchestrator">AI-coding-orchestrator</a> ·
+  <a href="https://github.com/ronisaguey-ux/Laya-jev-mcp">Laya-jev-mcp</a>
 </div>
 
 <div class="job">
-  <div class="top"><span class="name">AI-Coding-Orchestrator</span><span class="meta">Python, MCP, Linux process control</span></div>
-  <div class="desc">Multi-lane autonomous fix executor: parses audit plans into disjoint file groups, runs parallel
-  agents, applies byte-exact edits and verifies in-process before reporting. Built on the same supervision model used
-  for production services.</div>
-  <a href="https://github.com/ronisaguey-ux/AI-coding-orchestrator">github.com/ronisaguey-ux/AI-coding-orchestrator</a>
-</div>
-
-<div class="job">
-  <div class="top"><span class="name">Agent infrastructure and ops tooling</span><span class="meta">Python, Shell, systemd</span></div>
-  <div class="desc">A family of always-on services: MCP bridges between agents and IDEs, background-agent tooling,
-  box-level ops utilities, a Telegram messaging layer, and a supervised multi-agent platform on systemd with
-  structured logs, session snapshots and a one-key kill switch.</div>
+  <div class="top"><span class="name">Multi-agent operations platform</span><span class="meta">Python, Shell, systemd</span></div>
+  <div class="desc">A supervised fleet of long-running autonomous agents on systemd: per-agent browsers driven over
+  Chrome DevTools Protocol, session snapshots so restarts never lose a login, structured logs, health checks, a
+  box-level watchdog that parks work instead of killing it, a multi-provider LLM router with ranked failover and
+  per-model cooldowns, and a one-key control plane that kills in-flight work and interrupts every session.</div>
   <a href="https://github.com/ronisaguey-ux?tab=repositories">github.com/ronisaguey-ux?tab=repositories</a>
 </div>
 
@@ -148,7 +164,7 @@ deployment, handover — and I ship alone or as the technical lead.</p>
   <div class="m">Platform English proficiency test, passed October 2026</div>
 </div>
 <div class="imgs">
-  <img src="/home/roni/Roni_workspace/resume/cert-kaggle-python.png" alt="Kaggle Python certificate">
+  <img src="/home/roni/Roni_workspace/products/career/resume/cert-kaggle-python.png" alt="Kaggle Python certificate">
 </div>
 
 <h2>Working Notes</h2>
