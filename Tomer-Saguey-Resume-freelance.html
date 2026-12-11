@@ -42,22 +42,24 @@
 
 <header>
   <h1>Tomer Saguey</h1>
-  <div class="role">Software Engineer — Python/Node Backends, REST APIs, Integrations, Scrapers &amp; Linux Automation</div>
-  <div class="contact">github.com/ronisaguey-ux  ·  roni.saguey@gmail.com  ·  South Florida, US (GMT-4)</div>
+  <div class="role">Systems &amp; AI Engineer — Security Tooling, Python/Rust Backends, Agent Infrastructure</div>
+  <div class="contact">rs-systems-web.com  ·  business@rs-systems-web.com  ·  github.com/ronisaguey-ux  ·  South Florida, US (GMT-4)</div>
 </header>
 
 <section>
   <h2>Summary &amp; Services Delivered</h2>
   <p class="summary">
-    Software engineer building and repairing production backend services, third-party API integrations, browser/HTTP
-    scrapers, and unattended Linux automation. Fixed scope and written technical plan before code, testable milestones,
-    automated tests, and documented handover. 40 repositories total (28 public) at github.com/ronisaguey-ux.
+    Engineer building security tooling and the platforms autonomous agents run inside, plus production backends,
+    third-party integrations, browser/HTTP scrapers and unattended Linux automation. Standard-library Python and Rust
+    where the constraint matters; 41 public repositories at github.com/ronisaguey-ux. Fixed scope and a written
+    technical plan before code, testable milestones, automated tests and a documented handover.
   </p>
   <ul>
+    <li><strong>Security &amp; DevSecOps:</strong> AST and taint analysis, secrets scanning, SARIF and CycloneDX output, credential-isolating proxies, pre-push policy gates, dependency and leak auditing.</li>
     <li><strong>Backend Services &amp; REST APIs:</strong> Python (FastAPI, Flask) and Node.js/TypeScript services, authentication, webhooks, rate limiting, background workers, SQLite (WAL) and PostgreSQL.</li>
     <li><strong>Third-Party Integrations:</strong> Stripe payment links/webhooks, CRM, email, Google Sheets, Telegram bots, and undocumented browser/HTTP endpoints bridged into clean internal APIs.</li>
-    <li><strong>Web Scraping &amp; Data Pipelines:</strong> Playwright/CDP and Puppeteer automation, HTML/JSON parsing, deduplication, retry/backoff logic, and scheduled delivery on Linux timers.</li>
-    <li><strong>Operations &amp; Supervision:</strong> Linux systemd services and timers, process-tree termination, log supervision, Docker packaging, and LLM API failover/cost control.</li>
+    <li><strong>Web Scraping &amp; Data Pipelines:</strong> Playwright/CDP and Puppeteer automation, HTML/JSON parsing, deduplication, retry/backoff logic, scheduled delivery on Linux timers.</li>
+    <li><strong>Operations &amp; Supervision:</strong> Linux systemd services and timers, process-tree termination, log supervision, Docker packaging, LLM API failover and cost control.</li>
   </ul>
 </section>
 
@@ -66,60 +68,75 @@
 
   <div class="proj">
     <div class="proj-head">
-      <span class="proj-title">Webchat-to-API Harness (★ 9)</span>
-      <span class="proj-meta">Node.js · Puppeteer/CDP · OpenAI &amp; Anthropic HTTP APIs · github.com/ronisaguey-ux/webchat-to-api-harness</span>
+      <span class="proj-title">Shengcun — Defensive OpSec Engine</span>
+      <span class="proj-meta">Python · AST · Taint · SARIF 2.1.0 · CycloneDX · github.com/Shengcun-Scanner/shengcun-showcase</span>
     </div>
     <ul>
-      <li>Built an OpenAI- and Anthropic-compatible HTTP server in front of a live webchat browser session with streaming responses and full file read/write and bash tool calling, allowing Aider, LiteLLM, and Claude Code to drive the session without client changes.</li>
+      <li>One standard-library Python engine that audits code the way an attacker reads it: high-entropy secret detection, AST and taint analysis from source to sink, container and Kubernetes manifests, CI workflows, supply-chain pins and model-weight deserialization. 35 scanner domains, 150 test files, zero third-party runtime dependencies, native SARIF and CycloneDX output, plus a pre-push gate that blocks a commit before it leaves the machine.</li>
+      <li>Dynamic half enumerates a page's own forms, replays them with marker payloads and judges reflected XSS, encoded reflection, error leakage and blind SQLi, with every request scope-checked and rate-limited. 8.3 s over 100 Python files vs Bandit 4.1 s and Semgrep 44.6 s on the same corpus.</li>
     </ul>
   </div>
 
   <div class="proj">
     <div class="proj-head">
-      <span class="proj-title">AxiomMem — High-Throughput FastAPI + SQLite (WAL) Service</span>
-      <span class="proj-meta">Python · FastAPI · SQLite WAL · Embeddings · github.com/ronisaguey-ux/aml-hackathon</span>
+      <span class="proj-title">rust-graph — Code Knowledge Graph for 45 Languages</span>
+      <span class="proj-meta">Rust · Zero dependencies · github.com/ronisaguey-ux/rust-graph</span>
     </div>
     <ul>
-      <li>Engineered a multi-tenant stateful API service with temporal resolution and zero-loss retrieval; live-verified end-to-end for contract compliance, tenant isolation, idempotency, and large-scale ingestion.</li>
+      <li>Single static binary against the Rust standard library alone, no parser library, no serde, no regex. Deterministic to the byte, memory bounded by spooling facts to disk, every edge labelled EXTRACTED or INFERRED, ambiguity reported as unresolved instead of guessed.</li>
     </ul>
   </div>
 
   <div class="proj">
     <div class="proj-head">
-      <span class="proj-title">free-ai — Local Fallback Server &amp; MCP Tooling (★ 2)</span>
+      <span class="proj-title">secret-condom &amp; commit-condom — Credential Isolation</span>
+      <span class="proj-meta">Python / TypeScript · AES-GCM · Argon2id · Git Hooks · github.com/ronisaguey-ux</span>
+    </div>
+    <ul>
+      <li>secret-condom: the agent holds a dummy key, sends it to a loopback proxy, and the proxy swaps in the real credential on the way out. AES-GCM vault, Argon2id-derived key, per-request host allowlist, so a leaked dummy is worthless anywhere except this machine.</li>
+      <li>commit-condom: pre-push gate checking commit size, file count and secret patterns behind the same isolating proxy. Found and fixed a silent failure where every default secret pattern was skipped, a gate that inspected nothing and passed everything.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">memory-condom · tool-call-compactor · anti-spiral · wake-condom</span>
+      <span class="proj-meta">TypeScript / Python · MCP · Prompt Caching · github.com/ronisaguey-ux</span>
+    </div>
+    <ul>
+      <li><strong>memory-condom:</strong> append-only agent memory injected every turn while protecting the provider prefix cache; hard token budget at write time, byte-stable renderer.</li>
+      <li><strong>tool-call-compactor:</strong> thousands of MCP tool schemas behind a searchable index, full schema loaded only on call, 90%+ token reduction.</li>
+      <li><strong>anti-spiral &amp; wake-condom:</strong> abort a reasoning loop mid-generation (a 26,669-character runaway cut to a few hundred) and cap every agent wake at 200 tokens because each wake is a full-context turn.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">free-ai — Local Model Fallback Server &amp; MCP Tooling</span>
       <span class="proj-meta">JavaScript · Node.js · HTTP &amp; stdio MCP · Zero dependencies · github.com/ronisaguey-ux/free-ai</span>
     </div>
     <ul>
-      <li>Built a zero-dependency local OpenAI-compatible proxy with ranked model fallback, per-model linear cooldowns on 429/5xx, multi-key rotation across an 89-provider catalogue, prompt compression, and a 17-check integration test suite.</li>
+      <li>Zero-dependency local OpenAI-compatible proxy: 50+ models across 10 providers, ranked fallback, per-model linear cooldowns on 429/5xx, key rotation, prompt compression and an integration test suite.</li>
     </ul>
   </div>
 
   <div class="proj">
     <div class="proj-head">
-      <span class="proj-title">commit-condom — Credential-Isolating Git Push Gate (★ 1)</span>
-      <span class="proj-meta">JavaScript · Git Hooks · Proxy Architecture · github.com/ronisaguey-ux/commit-condom</span>
+      <span class="proj-title">Webchat-to-API Harness · AxiomMem · AI-Coding-Orchestrator</span>
+      <span class="proj-meta">Node.js · Python · FastAPI · SQLite WAL · github.com/ronisaguey-ux</span>
     </div>
     <ul>
-      <li>Built a pre-push policy gate behind a credential-isolating proxy that checks commit size, file count, and secret patterns before code leaves the machine; diagnosed and fixed a silent failure where default secret patterns were skipped.</li>
-    </ul>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">
-      <span class="proj-title">Tool-Call Compactor · anti-spiral.js (★ 1) · DriftClean (★ 2) · AI-Coding-Orchestrator</span>
-      <span class="proj-meta">Python · JavaScript · MCP · Linux Process Control · github.com/ronisaguey-ux</span>
-    </div>
-    <ul>
-      <li><strong>tool-call-compactor:</strong> Exposes 1,100+ tool definitions behind a searchable index, loading full schemas only on demand with zero runtime dependencies.</li>
-      <li><strong>anti-spiral.js &amp; DriftClean:</strong> Streaming interceptors that abort runaway repetition loops (cutting a 26,669-char loop to a few hundred chars) and score streams for off-task drift.</li>
-      <li><strong>AI-coding-orchestrator &amp; CornShield AI:</strong> Parallel batch fix-executor with byte-exact edits and in-process verification; Flask + image-classification service with 21/21 passing automated tests.</li>
+      <li><strong>webchat-to-api-harness:</strong> OpenAI/Anthropic-compatible HTTP APIs in front of a live webchat session with streaming and file/bash tool calling, so Aider, LiteLLM or Claude Code drive it unchanged.</li>
+      <li><strong>AxiomMem:</strong> multi-tenant memory service with embeddings and temporal resolution, zero-loss retrieval under concurrent writers, verified against a live deployment.</li>
+      <li><strong>AI-coding-orchestrator:</strong> multi-lane autonomous fix executor — disjoint file batches, parallel lanes with failover, byte-exact edits, in-process verification.</li>
     </ul>
   </div>
 </section>
 
 <section>
   <h2>Technical Skills</h2>
-  <p class="skill-line"><strong>Languages &amp; Frameworks:</strong> Python (FastAPI, Flask), JavaScript / Node.js, TypeScript, React, Bash, SQL, HTML/CSS</p>
+  <p class="skill-line"><strong>Languages &amp; Frameworks:</strong> Python (FastAPI, Flask), Rust, JavaScript / Node.js, TypeScript, React, Bash, SQL, HTML/CSS</p>
+  <p class="skill-line"><strong>Security:</strong> AST and taint analysis, SARIF, CycloneDX, secrets scanning, credential-isolating proxies, pre-push policy gates</p>
   <p class="skill-line"><strong>APIs, Data &amp; Scraping:</strong> REST APIs, webhooks, OAuth/Bearer auth, Playwright, Puppeteer, CDP, SQLite (WAL), PostgreSQL, OpenCV, YOLOv10 ONNX, OCR</p>
   <p class="skill-line"><strong>Systems &amp; DevOps:</strong> Linux, systemd units/timers, process supervision, Docker, Cloudflare tunnels, git, MCP servers</p>
 </section>
