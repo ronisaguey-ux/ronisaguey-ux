@@ -23,7 +23,7 @@ Driven with `bugbounty_agent/scripts/cdp.py` against the cert browser on :9333:
   ✓ hackerrank   signed in
 ```
 
-Helper: `~/Roni_workspace/resume/cert_signin.sh` — opens each platform for a one-click
+Helper: `~/Roni_workspace/products/career/resume/cert_signin.sh` — opens each platform for a one-click
 "Sign in with Google" (Google IS already signed in in that profile), plus a `status` mode.
 
 ## Platform list (free tiers, from the roundup — unverified individually)
