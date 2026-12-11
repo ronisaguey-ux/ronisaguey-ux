@@ -55,11 +55,12 @@
 <body>
 
 <header>
-  <h1>Roni Saguey</h1>
-  <div class="role">AI Systems Engineer — agent infrastructure, LLM tooling, applied computer vision</div>
+  <h1>Tomer Saguey</h1>
+  <div class="role">Systems &amp; AI Engineer — security tooling, agent infrastructure, LLM tooling, applied computer vision</div>
   <div class="contact">
+    <span>rs-systems-web.com</span>
+    <span>business@rs-systems-web.com</span>
     <span>github.com/ronisaguey-ux</span>
-    <span>roni.saguey@gmail.com</span>
     <span>South Florida</span>
   </div>
 </header>
@@ -67,15 +68,72 @@
 <section>
   <h2>Summary</h2>
   <p class="summary">
-    Self-taught engineer building production agent infrastructure: LLM API routers, context-compression
-    systems, agent-memory engines, and computer-vision pipelines. Ship end-to-end — architecture,
-    implementation, tests, and deployment — across Python, JavaScript and shell. Multiple competition
-    entries in applied AI, including national hackathons in computer vision and agricultural ML.
+    Self-taught engineer building security tooling and the platforms AI agents run inside: an OpSec scanner,
+    LLM routers, context-compression systems, agent-memory engines, and the control plane that keeps autonomous
+    agents observable and stoppable. Ship end-to-end — architecture, implementation, tests, and deployment —
+    across Python, Rust, JavaScript and shell. Multiple competition entries in applied AI, including national
+    hackathons in computer vision and agricultural ML. 41 public repositories at rs-systems-web.com.
   </p>
 </section>
 
 <section>
   <h2>Selected Projects</h2>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">Shengcun — Defensive OpSec Engine</span>
+      <span class="proj-meta">Flagship</span>
+    </div>
+    <div class="stack">Python · AST + taint analysis · SARIF 2.1.0 · CycloneDX · zero runtime dependencies</div>
+    <ul>
+      <li>One standard-library engine that audits a codebase the way an attacker reads it: high-entropy
+          secret detection, AST and taint analysis source-to-sink, container and Kubernetes manifests, CI
+          workflows, supply-chain pins, model-weight deserialization and the new agent/MCP surfaces.
+          35 scanner domains, 150 test files, native SARIF and CycloneDX output, and a pre-push gate that
+          blocks a commit before it leaves the machine.</li>
+      <li>Dynamic half enumerates a page's own forms, replays them with marker payloads and judges
+          reflected XSS, encoded reflection, error leakage and blind SQLi — every request scope-checked,
+          rate-limited and non-destructive. Measured 8.3 s over 100 Python files vs Bandit 4.1 s and
+          Semgrep 44.6 s on the same corpus.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">rust-graph — Code Knowledge Graph for 45 Languages</span>
+      <span class="proj-meta">Open source</span>
+    </div>
+    <div class="stack">Rust · standard library only — no parser crate, no serde, no regex</div>
+    <ul>
+      <li>Single static binary, deterministic to the byte, memory bounded by spooling facts to disk; every
+          edge labelled EXTRACTED or INFERRED and ambiguity reported as unresolved rather than guessed.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">secret-condom — Local Agent Credential Vault</span>
+      <span class="proj-meta">Open source</span>
+    </div>
+    <div class="stack">Python · AES-GCM · Argon2id · loopback proxy · MCP</div>
+    <ul>
+      <li>The agent holds a dummy key, sends it to a loopback proxy, and the proxy swaps in the real
+          credential on the way out — per-request host allowlist, so a leaked dummy is worthless anywhere
+          except this machine.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">
+      <span class="proj-title">memory-condom — Append-Only Agent Memory</span>
+      <span class="proj-meta">Open source</span>
+    </div>
+    <div class="stack">TypeScript · JSONL · prompt-cache-stable rendering</div>
+    <ul>
+      <li>One terse fact per line, never rewritten in place, hard token budget enforced at write time, and
+          a byte-stable renderer so the provider's cached prefix survives every session.</li>
+    </ul>
+  </div>
 
   <div class="proj">
     <div class="proj-head">
@@ -201,9 +259,10 @@
 <section>
   <h2>Technical Skills</h2>
   <dl class="grid">
-    <dt>Languages</dt>        <dd>Python, JavaScript / Node.js, Bash, SQL, HTML/CSS</dd>
+    <dt>Languages</dt>        <dd>Python, Rust, JavaScript / Node.js, Bash, SQL, HTML/CSS</dd>
+    <dt>Security</dt>         <dd>AST and taint analysis, SARIF, CycloneDX, secrets scanning, credential-isolating proxies, pre-push policy gates, dependency and leak auditing</dd>
     <dt>AI / ML</dt>          <dd>LLM routing &amp; fallback, agent memory systems, prompt/context compression, computer vision (OpenCV, YOLO ONNX), OCR pipelines, embeddings</dd>
-    <dt>Infrastructure</dt>   <dd>Linux, systemd, Docker, Cloudflare tunnels, SQLite (WAL), REST APIs, git</dd>
+    <dt>Infrastructure</dt>   <dd>Linux, macOS and Windows; systemd, Docker, Cloudflare tunnels, SQLite (WAL), REST APIs, git</dd>
     <dt>Integrations</dt>     <dd>OpenAI &amp; Anthropic API schemas, MCP servers, Puppeteer/CDP browser automation, FastAPI, Flask</dd>
   </dl>
 </section>
