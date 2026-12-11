@@ -17,8 +17,8 @@ set -u
 PORT=9333
 PROFILE="/tmp/opencode/certs-profile"
 CHROME="/opt/google/chrome/google-chrome"
-PY="/home/roni/Roni_workspace/trending-tt/.venv/bin/python3"
-CDP="/home/roni/Roni_workspace/bugbounty_agent/scripts/cdp.py"
+PY="/home/roni/Roni_workspace/products/bots/trending-tt/.venv/bin/python3"
+CDP="/home/roni/Roni_workspace/agents/live/bugbounty_agent/scripts/cdp.py"
 
 # name -> landing page (the page you land on AFTER sign-in, which also serves as the probe)
 declare -A TARGETS=(
