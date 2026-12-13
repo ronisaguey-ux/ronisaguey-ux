@@ -14,11 +14,14 @@
 #   ./cert_signin.sh status     # report which are already signed in (no browser changes)
 set -u
 
-PORT=9333
-PROFILE="/tmp/opencode/certs-profile"
-CHROME="/opt/google/chrome/google-chrome"
-PY="/home/roni/Roni_workspace/products/bots/trending-tt/.venv/bin/python3"
-CDP="/home/roni/Roni_workspace/agents/live/bugbounty_agent/scripts/cdp.py"
+# Every path and port below is overridable from the environment; the values
+# after :- are this machine's defaults. CERT_PY/CERT_CDP only configure the CDP
+# helper (a python interpreter plus a cdp.py that speaks --tab).
+PORT="${CERT_PORT:-9333}"
+PROFILE="${CERT_PROFILE:-/tmp/opencode/certs-profile}"
+CHROME="${CERT_CHROME:-/opt/google/chrome/google-chrome}"
+PY="${CERT_PY:-${HOME}/Roni_workspace/products/bots/trending-tt/.venv/bin/python3}"
+CDP="${CERT_CDP:-${HOME}/Roni_workspace/agents/live/bugbounty_agent/scripts/cdp.py}"
 
 # name -> landing page (the page you land on AFTER sign-in, which also serves as the probe)
 declare -A TARGETS=(
