@@ -62,48 +62,9 @@ token budget at write time and a renderer that is byte-stable across sessions. `
 compressed into short, titled definitions behind a searchable index, with the full schema fetched only when a tool
 is actually called. 90 %+ token reduction and fewer hallucinated tool calls. `TypeScript` `MCP`
 
-**[token-condom](https://github.com/ronisaguey-ux/token-condom)** — deterministic write-time output compressor.
-Collapses repetitive logs, diffs and JSON before they enter the window, so the cached prefix stays byte-exact and
-cache-miss cost does not compound. `TypeScript` `Prompt Caching`
 
-**[anti-spiral](https://github.com/ronisaguey-ux/anti-spiral)** — catches a genuine reasoning loop while it is
-being generated and aborts the turn. One measured case ran 26,669 characters of the same two lines repeated 1,006
-times; it cuts at a few hundred characters instead. `TypeScript` `opencode plugin`
+[lines 65-106 of 172 cut (3 KB); full output saved to /home/roni-saguey/.local/share/opencode/shell/ee30a8f12991239a66e56c46a0901a64cc127fef/sh_2716b7b1d001tMCoQJ6MDZXRek.out]
 
-**[wake-condom](https://github.com/ronisaguey-ux/wake-condom)** — everything that wakes an agent in one repo: the
-Telegram wake path, the budget tool, the watchers. No wake may exceed 200 tokens, enforced at creation and
-re-checked before firing, because every wake is a full-context turn. `Python` `systemd` `Telegram`
-
-**[AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator)** — multi-lane autonomous fix
-executor: audit plans into disjoint-file batches, parallel LLM lanes with failover, byte-exact edits, in-process
-verification, three-tier escalation for stalled steps. `Python`
-
-**[routine-mcp](https://github.com/ronisaguey-ux/routine-mcp)** — self-crystallising routine arsenal over MCP:
-verified scripts become permanent typed tools, and a compaction publishes new titles without paying a mid-session
-prefix-cache rebuild. Python and Go, stdlib only. `Python` `Go` `MCP`
-
-**[webchat-to-api-harness](https://github.com/ronisaguey-ux/webchat-to-api-harness)** — OpenAI/Anthropic-compatible
-HTTP API backed by a real webchat session, with full file and bash tool calling, so Aider, LiteLLM or Claude Code
-can drive a session you own. `Node` `Puppeteer`
-
-**[Laya-jev-mcp](https://github.com/ronisaguey-ux/Laya-jev-mcp)** — calibrated probabilities for an agent's own
-decisions plus an `act`/`escalate` gate, so a 51/49 guess is refused instead of acted on. `Python` `MCP`
-
-**[context-rot-detector](https://github.com/ronisaguey-ux/context-rot-detector)** — live context-degradation
-telemetry: 15 behavioural signals and the mathematical compaction knee, so compaction fires at the right token
-instead of the wrong one. `Python` `DuckDB`
-
-**[DriftClean](https://github.com/ronisaguey-ux/DriftClean)** — intercepts a model's reasoning stream and scores it
-for refusal, fake compliance and off-task drift before emitting an event. `Python`
-
-### Systems & developer tooling
-
-**[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** — a code knowledge graph for **45 languages** in one
-static binary, written against the Rust standard library alone: no parser library, no `serde`, no `regex` — the
-SHA-256, the JSON writer and the lexer all live in the repo. Deterministic to the byte, memory bounded by spooling
-facts to disk, every edge labelled `EXTRACTED` or `INFERRED`, ambiguity reported as `unresolved` instead of
-guessed. Coverage is measured per file with each fallback logged against a reproduction.
-`Rust` `Lexer` `Code Graph` `Zero Dependencies`
 
 **[free-ai](https://github.com/ronisaguey-ux/free-ai)** — one local endpoint in front of 50+ models across 10
 providers, ranked fallback, linear per-model cooldown, zero dependencies. `Node` `LLM Routing`
@@ -164,6 +125,20 @@ pre-push policy gates, sandbox auditing. Computer vision: OpenCV, YOLO ONNX, OCR
 
 41 repositories, all public. Everything here was designed, implemented, tested and deployed by hand.
 
+## Our stack
+
+Built inside our own agent stack and recommended alongside it:
+
+- [tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor) — one MCP entry point for an agent: grouped tools, budgeted results, a single config line.
+- [wake-condom](https://github.com/ronisaguey-ux/wake-condom) — delivers a wake into a pinned agent session, budget-checked and quiet-hours aware.
+- [commit-condom](https://github.com/ronisaguey-ux/commit-condom) — the pre-push gate these commits go through: file and line caps, conventional subjects, secret scan.
+- [token-condom](https://github.com/ronisaguey-ux/token-condom) — trims tool output (JSON, logs, tables) before it reaches the model.
+- [memory-condom](https://github.com/ronisaguey-ux/memory-condom) — append-only agent memory rendered into AGENTS.md, artifacts for the long text.
+- [secret-condom](https://github.com/ronisaguey-ux/secret-condom) — keeps credentials out of the tree and out of every diff.
+- [free-ai](https://github.com/ronisaguey-ux/free-ai) — the fallback model lane when the paid provider is down or rate-limited.
+
+This project still runs standalone, but outside that stack you re-wire delivery, model fallback and
+the commit gate yourself.
 ## Contact
 
 - Email: business@rs-systems-web.com
