@@ -16,7 +16,7 @@ TypeScript/Node and shell. My work sits where model behaviour meets real systems
 an attacker reads it, routing across providers, keeping agent context small, remembering what matters, and
 making autonomous agents safe to leave running.
 
-## Flagship: [Shengcun](https://github.com/Shengcun-Scanner/shengcun-showcase) — defensive OpSec engine
+## Flagship: [Shengcun](https://codeberg.org/ronisaguey/shengcun-showcase) — defensive OpSec engine
 
 > The best thing I have built. One standard-library Python engine that audits code the way an attacker reads
 > it, and then probes a live target in the other direction.
@@ -32,7 +32,7 @@ EASM surface discovery and an authorised port scan with banners. Every outbound 
 rate-limited and non-destructive.
 
 Measured at 8.3 s over 100 Python files against Bandit's 4.1 s and Semgrep's 44.6 s on the same corpus.
-In development: the public showcase is [Shengcun-Scanner/shengcun-showcase](https://github.com/Shengcun-Scanner/shengcun-showcase),
+In development: the public showcase is [ronisaguey/shengcun-showcase](https://codeberg.org/ronisaguey/shengcun-showcase),
 a lite edition is being cut for release under **AGPL-3.0**, and the full edition will launch as a proprietary SaaS.
 `Python` `AST` `Taint` `SARIF` `CycloneDX` `Git Hooks` `OpSec`
 
