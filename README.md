@@ -66,8 +66,15 @@ is actually called. 90 %+ token reduction and fewer hallucinated tool calls. `Ty
 [lines 65-106 of 172 cut (3 KB); full output saved to /home/roni-saguey/.local/share/opencode/shell/ee30a8f12991239a66e56c46a0901a64cc127fef/sh_2716b7b1d001tMCoQJ6MDZXRek.out]
 
 
-**[free-ai](https://github.com/ronisaguey-ux/free-ai)** — one local endpoint in front of 50+ models across 10
-providers, ranked fallback, linear per-model cooldown, zero dependencies. `Node` `LLM Routing`
+**[AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator)** — multi-lane autonomous fix executor: audit plans split into disjoint batches, parallel LLM lanes with failover, byte-exact edits, every change verified. `TypeScript` `Orchestration`
+
+**[anti-spiral](https://github.com/ronisaguey-ux/anti-spiral)** — aborts LLM reasoning loops mid-stream: it catches the repeated line in a few hundred characters instead of tens of thousands. `TypeScript` `OpenCode Plugin`
+
+**[context-rot-detector](https://github.com/ronisaguey-ux/context-rot-detector)** — live context-degradation telemetry for long agent sessions: 15 behavioural signals plus the mathematical compaction knee. `TypeScript` `Telemetry`
+
+**[routine-mcp](https://github.com/ronisaguey-ux/routine-mcp)** — a self-crystallising routine arsenal over MCP: verified scripts become typed tools without paying a prefix-cache rebuild. `TypeScript` `MCP`
+
+**[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** — the code knowledge graph under this stack: 43 languages in one static Rust binary, zero crates, byte-deterministic output, every edge labelled extracted or inferred. `Rust` `Static Analysis`
 
 ### SaaS & products
 
@@ -79,12 +86,6 @@ student isolation and metered usage. The honest version is shipped, used, not la
 **[T2B](https://github.com/ronisaguey-ux/T2B)** — autonomous permit-data lead qualification for trade contractors:
 municipal ETL, Twilio and Telegram conversational loops, a paywalled contractor portal with instant unlock and
 Stripe credits. `Python` `FastAPI` `PostgreSQL` `Twilio`
-
-**[ged-practice-exam-gui](https://github.com/ronisaguey-ux/ged-practice-exam-gui)** — a local GED practice exam and
-tutor: a study agent that explains every answer and tracks what you keep missing. `Python`
-
-**[lablens](https://github.com/ronisaguey-ux/lablens)** — photograph a lab report, get out-of-range values explained
-in plain English and grounded in reference ranges. `Python` `OCR`
 
 ### Trading & fintech engineering
 
@@ -103,10 +104,6 @@ copy-trading signals from a public ledger can produce persistent edge. Paper-fir
 
 - [aml-hackathon](https://github.com/ronisaguey-ux/aml-hackathon): AxiomMem, a competition memory engine (FastAPI,
   SQLite WAL, embeddings) verified end to end against a live competition API.
-- [opencv-agentic-inspector](https://github.com/ronisaguey-ux/opencv-agentic-inspector): YOLOv10 ONNX defect
-  detection with a reasoning layer that weighs an isolated blemish against a repeated fault trend.
-- [devpost-radar](https://github.com/ronisaguey-ux/devpost-radar): finds which open hackathons a given person is
-  actually eligible to enter, by reading the rules page rather than the summary.
 
 ## What I run daily
 
@@ -135,7 +132,6 @@ Built inside our own agent stack and recommended alongside it:
 - [token-condom](https://github.com/ronisaguey-ux/token-condom) — trims tool output (JSON, logs, tables) before it reaches the model.
 - [memory-condom](https://github.com/ronisaguey-ux/memory-condom) — append-only agent memory rendered into AGENTS.md, artifacts for the long text.
 - [secret-condom](https://github.com/ronisaguey-ux/secret-condom) — keeps credentials out of the tree and out of every diff.
-- [free-ai](https://github.com/ronisaguey-ux/free-ai) — the fallback model lane when the paid provider is down or rate-limited.
 
 This project still runs standalone, but outside that stack you re-wire delivery, model fallback and
 the commit gate yourself.
