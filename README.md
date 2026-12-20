@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![Projects](https://img.shields.io/badge/Projects-41-16181d?style=flat-square)](https://github.com/ronisaguey-ux?tab=repositories)
+[![Projects](https://img.shields.io/badge/Projects-46-16181d?style=flat-square)](https://github.com/ronisaguey-ux?tab=repositories)
 [![Focus](https://img.shields.io/badge/Focus-Security%20tooling%20%C2%B7%20Agent%20infrastructure-1a56db?style=flat-square)](https://github.com/ronisaguey-ux?tab=repositories)
 [![Resume](https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-92400e?style=flat-square)](./Roni-Saguey-Resume.pdf)
 
@@ -57,7 +57,7 @@ systemd, Cloudflare tunnels, git. LLM infrastructure: routing and failover, MCP,
 compression, evals. Security: AST and taint analysis, SARIF, secrets scanning, pre-push gates, sandbox auditing.
 Computer vision: OpenCV, YOLO ONNX, OCR. Browser automation: Puppeteer, CDP.
 
-41 repositories, all public.
+46 public repositories.
 
 ## Contact
 
