@@ -35,7 +35,7 @@ in the authorised direction.
 - **[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** - append-only agentic persistent memory with a hard write-time token budget, rendered prefix-cache friendly. `TypeScript`
 - **[tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor)** - Compresses bloated json tool call schema into summarized descriptions lowering token overhead by 90%+ and lowering hallucinations. `TypeScript` `MCP`
 - **[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** - Rebuild of Tree-Sitter in rust, code knowledge graph for 43 languages: one static Rust binary, zero crates, byte-deterministic. `Rust`
-- **[token-condom](https://github.com/ronisaguey-ux/token-condom)** - write-time output compressor for logs, diffs and JSON. `TypeScript`
+- **[token-condom](https://github.com/ronisaguey-ux/token-condom)** - write time output filtration for junk before it wastes your agents input tokens, full logs always saved `TypeScript`
 - **[anti-spiral](https://github.com/ronisaguey-ux/anti-spiral)** - catches a reasoning loop while it is generated and aborts the turn. `TypeScript`
 - **[context-rot-detector](https://github.com/ronisaguey-ux/context-rot-detector)** - context-degradation telemetry so compaction fires at the right token. `Python` `DuckDB`
 - **[AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator)** - multi-lane autonomous fix executor with failover and verification. `Python`
