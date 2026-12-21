@@ -30,14 +30,21 @@ in the authorised direction.
 
 ## Selected projects
 
+### My condom stack
+
+The boundary layer every agent on this machine runs inside - each condom guards one boundary, and they compose.
+
 - **[secret-condom](https://github.com/ronisaguey-ux/secret-condom)** - local agent vault: the agent holds a dummy key, a loopback proxy swaps in the real credential at egress. AES-GCM, Argon2id, per-host allowlist. `Python` `MCP`
-- **[commit-condom](https://github.com/ronisaguey-ux/commit-condom)** - Uses a dummy token with the following configurable gates: commit size, file count and secret patterns behind a credential-isolating proxy. `TypeScript`
+- **[commit-condom](https://github.com/ronisaguey-ux/commit-condom)** - uses a dummy token with configurable gates: commit size, file count and secret patterns behind a credential-isolating proxy. `TypeScript`
 - **[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** - append-only agentic persistent memory with a hard write-time token budget, rendered prefix-cache friendly. `TypeScript`
-- **[tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor)** - Compresses bloated json tool call schema into summarized descriptions lowering token overhead by 90%+ and lowering hallucinations. `TypeScript` `MCP`
+- **[tool-call-condom](https://github.com/ronisaguey-ux/tool-call-condom)** - compresses bloated JSON tool-call schemas into summarized descriptions, cutting token overhead by 90%+ and lowering hallucinations. `TypeScript` `MCP`
+- **[token-condom](https://github.com/ronisaguey-ux/token-condom)** - write-time output filtration for junk before it wastes your agent's input tokens, full logs always saved. `TypeScript`
+- **[spiral-condom](https://github.com/ronisaguey-ux/spiral-condom)** - catches a reasoning loop while it is generated and aborts the turn. `TypeScript`
+- **[context-condom](https://github.com/ronisaguey-ux/context-condom)** - context-degradation telemetry so compaction fires at the right token. `Python` `DuckDB`
+
+### Other projects
+
 - **[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** - Rebuild of Tree-Sitter in rust, code knowledge graph for 43 languages: one static Rust binary, zero crates, byte-deterministic. `Rust`
-- **[token-condom](https://github.com/ronisaguey-ux/token-condom)** - write time output filtration for junk before it wastes your agents input tokens, full logs always saved `TypeScript`
-- **[anti-spiral](https://github.com/ronisaguey-ux/anti-spiral)** - catches a reasoning loop while it is generated and aborts the turn. `TypeScript`
-- **[context-rot-detector](https://github.com/ronisaguey-ux/context-rot-detector)** - context-degradation telemetry so compaction fires at the right token. `Python` `DuckDB`
 - **[AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator)** - multi-lane autonomous fix executor with failover and verification. `Python`
 - **[Helpotron](https://github.com/ronisaguey-ux/Helpotron)** - Agentic SaaS for academic work shipped and used, parked before launch. `Python` `FastAPI` `React 19`
 - **[T2B](https://github.com/ronisaguey-ux/T2B)** - permit-data lead qualification: municipal ETL, Twilio and Telegram loops, Stripe credits. `Python` `FastAPI` `PostgreSQL`
