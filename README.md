@@ -10,8 +10,8 @@
 
 </div>
 
-Self-taught engineer in South Florida. I ship end to end: architecture, implementation, tests, deployment. Mostly
-Python, Rust, TypeScript/Node and shell.
+Self-taught AI accelerated SWE in South Florida. I ship end to end: architecture, implementation, tests, deployment. Mostly
+Python, Rust, TypeScript/Node and shell. I am allergic to slop.
 
 ## Flagship: [Shengcun](https://codeberg.org/ronisaguey/shengcun-showcase) - defensive OpSec engine
 
