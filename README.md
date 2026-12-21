@@ -31,21 +31,21 @@ in the authorised direction.
 ## Selected projects
 
 - **[secret-condom](https://github.com/ronisaguey-ux/secret-condom)** - local agent vault: the agent holds a dummy key, a loopback proxy swaps in the real credential at egress. AES-GCM, Argon2id, per-host allowlist. `Python` `MCP`
-- **[commit-condom](https://github.com/ronisaguey-ux/commit-condom)** - the gate before the push: commit size, file count and secret patterns behind a credential-isolating proxy. `TypeScript`
-- **[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** - append-only agent memory with a hard write-time token budget, rendered prefix-cache friendly. `TypeScript`
-- **[tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor)** - thousands of MCP schemas behind a searchable index; 90%+ fewer tokens, fewer hallucinated calls. `TypeScript` `MCP`
-- **[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** - code knowledge graph for 43 languages: one static Rust binary, zero crates, byte-deterministic. `Rust`
+- **[commit-condom](https://github.com/ronisaguey-ux/commit-condom)** - Uses a dummy token with the following configurable gates: commit size, file count and secret patterns behind a credential-isolating proxy. `TypeScript`
+- **[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** - append-only agentic persistent memory with a hard write-time token budget, rendered prefix-cache friendly. `TypeScript`
+- **[tool-call-compactor](https://github.com/ronisaguey-ux/tool-call-compactor)** - Compresses bloated json tool call schema into summarized descriptions lowering token overhead by 90%+ and lowering hallucinations. `TypeScript` `MCP`
+- **[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** - Rebuild of Tree-Sitter in rust, code knowledge graph for 43 languages: one static Rust binary, zero crates, byte-deterministic. `Rust`
 - **[token-condom](https://github.com/ronisaguey-ux/token-condom)** - write-time output compressor for logs, diffs and JSON. `TypeScript`
 - **[anti-spiral](https://github.com/ronisaguey-ux/anti-spiral)** - catches a reasoning loop while it is generated and aborts the turn. `TypeScript`
 - **[context-rot-detector](https://github.com/ronisaguey-ux/context-rot-detector)** - context-degradation telemetry so compaction fires at the right token. `Python` `DuckDB`
 - **[AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator)** - multi-lane autonomous fix executor with failover and verification. `Python`
-- **[Helpotron](https://github.com/ronisaguey-ux/Helpotron)** - multi-tenant AI study workspace, shipped and used, parked before launch. `Python` `FastAPI` `React 19`
+- **[Helpotron](https://github.com/ronisaguey-ux/Helpotron)** - Agentic SaaS for academic work shipped and used, parked before launch. `Python` `FastAPI` `React 19`
 - **[T2B](https://github.com/ronisaguey-ux/T2B)** - permit-data lead qualification: municipal ETL, Twilio and Telegram loops, Stripe credits. `Python` `FastAPI` `PostgreSQL`
 - **[oculus-lite](https://github.com/ronisaguey-ux/oculus-lite)** - the engineering half of a trading system: matching core, risk gating, backtester. `Rust` `Flutter`
 
 ## What I run daily
 
-A persistent multi-agent platform on Linux and systemd: autonomous agents on my own harness, a multi-provider LLM
+A persistent multi agent system working on whatever tasks I see fit, using a model
 router with ranked failover, a tool-definition compactor, append-only memory, a credential proxy, and a one-key
 control plane that kills in-flight work and interrupts every session. If an agent cannot be stopped reliably, it
 is not ready to run unattended.
