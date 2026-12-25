@@ -37,10 +37,13 @@ The boundary layer every agent on this machine runs inside - each condom guards 
 - **[secret-condom](https://github.com/ronisaguey-ux/secret-condom)** - local agent vault: the agent holds a dummy key, a loopback proxy swaps in the real credential at egress. AES-GCM, Argon2id, per-host allowlist. `Python` `MCP`
 - **[commit-condom](https://github.com/ronisaguey-ux/commit-condom)** - uses a dummy token with configurable gates: commit size, file count and secret patterns behind a credential-isolating proxy. `TypeScript`
 - **[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** - append-only agentic persistent memory with a hard write-time token budget, rendered prefix-cache friendly. `TypeScript`
-- **[tool-call-condom](https://github.com/ronisaguey-ux/tool-call-condom)** - compresses bloated JSON tool-call schemas into summarized descriptions, cutting token overhead by 90%+ and lowering hallucinations. `TypeScript` `MCP`
+- **[tool-call-condom](https://github.com/ronisaguey-ux/tool-call-condom)** - lets agents search and retrieve tool schemas on demand: bloated JSON tool-call schemas become an index of summarized descriptions, with the full schema fetched only when a tool is called. 90%+ token cut, fewer hallucinations. `TypeScript` `MCP`
 - **[token-condom](https://github.com/ronisaguey-ux/token-condom)** - write-time output filtration for junk before it wastes your agent's input tokens, full logs always saved. `TypeScript`
 - **[spiral-condom](https://github.com/ronisaguey-ux/spiral-condom)** - catches a reasoning loop while it is generated and aborts the turn. `TypeScript`
 - **[context-condom](https://github.com/ronisaguey-ux/context-condom)** - context-degradation telemetry so compaction fires at the right token. `Python` `DuckDB`
+- **[wake-condom](https://github.com/ronisaguey-ux/wake-condom)** - the agent wake path: Telegram long-poll, watchers and the wake-budget MCP tool; no wake over 200 tokens, enforced at creation and fire. `TypeScript` `MCP`
+- **[dependency-condom](https://github.com/ronisaguey-ux/dependency-condom)** - cached AST dependency graph over configs, units, scripts and web assets; blocks edits that would break a dependant. `Python` `AST`
+- **[history-condom](https://github.com/ronisaguey-ux/history-condom)** - offline search vault over agent tool calls and Telegram history: SQLite FTS5 BM25 x recency, redacted, append-only. `Python` `SQLite FTS5` `MCP`
 
 ### Other projects
 
