@@ -1,7 +1,5 @@
 # Roni Saguey
 
-**Security tooling and the platforms AI agents run inside: an OpSec scanner, LLM routing, context compression, agent memory, and a control plane that keeps autonomous agents observable and stoppable.**
-
 <div align="center">
 
 [![Projects](https://img.shields.io/badge/Projects-46-16181d?style=flat-square)](https://github.com/ronisaguey-ux?tab=repositories)
