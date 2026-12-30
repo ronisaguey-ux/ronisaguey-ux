@@ -16,6 +16,12 @@ Self-taught engineer. I ship end-to-end — architecture, implementation, tests,
 **Python**, **JavaScript/Node** and shell. My work sits where model behaviour meets real systems: routing
 across providers, keeping agent context small, remembering what matters, and reading the physical world.
 
+### 🚀 Flagship
+
+**[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** — One dependency-free Rust binary replacing tree-sitter: lexes 43 languages and streams symbols, calls, imports and per-function value flow. Deterministic, memory-bounded, in active development.
+
+**[safety-condom](https://github.com/ronisaguey-ux/safety-condom)** — Local guardrail stack for OpenCode agents: Prompt Guard 2 22M→86M injection cascade, Merlin tool-call classifier, and a stripped-payload LlamaFirewall AlignmentCheck judge on DeepSeek V4.1 Flash. Fully configurable and logged.
+
 ### 🔧 Featured Work
 
 <table>
