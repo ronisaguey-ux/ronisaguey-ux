@@ -26,6 +26,23 @@ in the authorised direction.
 
 `Python` `AST` `Taint` `SARIF` `CycloneDX` `OpSec`
 
+## Flagship: [safety-condom](https://github.com/ronisaguey-ux/safety-condom) - agent guardrail stack
+
+Local guardrail stack for OpenCode agents. A Llama Prompt Guard 2 22M→86M injection cascade screens model inputs,
+a calibrated Merlin classifier scores every proposed tool call, and a stripped-payload LlamaFirewall AlignmentCheck
+judge on DeepSeek V4.1 Flash reviews high-risk calls in tainted sessions. One shared Node daemon, its own OpenCode
+plugin, zero token-condom code changes; every threshold, path, alert route and decision is configurable and logged.
+
+`TypeScript` `ONNX` `LlamaFirewall` `MCP`
+
+## Flagship: [rust-graph](https://github.com/ronisaguey-ux/rust-graph) - code knowledge graph
+
+Rebuild of Tree-Sitter in Rust: one static binary with zero crates that lexes 43 languages and streams symbols,
+calls, imports and per-function value flow. Byte-deterministic, memory-bounded, and honest by construction —
+every edge is marked extracted or inferred, never guessed.
+
+`Rust` `Static analysis` `Code graph`
+
 ## Selected projects
 
 ### My condom stack
@@ -34,6 +51,7 @@ The boundary layer every agent on this machine runs inside - each condom guards 
 
 - **[secret-condom](https://github.com/ronisaguey-ux/secret-condom)** - local agent vault: the agent holds a dummy key, a loopback proxy swaps in the real credential at egress. AES-GCM, Argon2id, per-host allowlist. `Python` `MCP`
 - **[commit-condom](https://github.com/ronisaguey-ux/commit-condom)** - uses a dummy token with configurable gates: commit size, file count and secret patterns behind a credential-isolating proxy. `TypeScript`
+- **[safety-condom](https://github.com/ronisaguey-ux/safety-condom)** - local guardrail stack for OpenCode agents: Llama Prompt Guard 2 22M→86M injection cascade, calibrated Merlin tool-call classifier, and stripped-payload LlamaFirewall AlignmentCheck judge on DeepSeek V4.1 Flash. One shared daemon, full decision logging, every threshold configurable. `TypeScript` `ONNX` `LlamaFirewall`
 - **[memory-condom](https://github.com/ronisaguey-ux/memory-condom)** - append-only agentic persistent memory with a hard write-time token budget, rendered prefix-cache friendly. `TypeScript`
 - **[tool-call-condom](https://github.com/ronisaguey-ux/tool-call-condom)** - lets agents search and retrieve tool schemas on demand: bloated JSON tool-call schemas become an index of summarized descriptions, with the full schema fetched only when a tool is called. 90%+ token cut, fewer hallucinations. `TypeScript` `MCP`
 - **[token-condom](https://github.com/ronisaguey-ux/token-condom)** - write-time output filtration for junk before it wastes your agent's input tokens, full logs always saved. `TypeScript`
@@ -45,7 +63,6 @@ The boundary layer every agent on this machine runs inside - each condom guards 
 
 ### Other projects
 
-- **[rust-graph](https://github.com/ronisaguey-ux/rust-graph)** - Rebuild of Tree-Sitter in rust, code knowledge graph for 43 languages: one static Rust binary, zero crates, byte-deterministic. `Rust`
 - **[AI-coding-orchestrator](https://github.com/ronisaguey-ux/AI-coding-orchestrator)** - multi-lane autonomous fix executor with failover and verification. `Python`
 - **[Helpotron](https://github.com/ronisaguey-ux/Helpotron)** - Agentic SaaS for academic work shipped and used, parked before launch. `Python` `FastAPI` `React 19`
 - **[T2B](https://github.com/ronisaguey-ux/T2B)** - permit-data lead qualification: municipal ETL, Twilio and Telegram loops, Stripe credits. `Python` `FastAPI` `PostgreSQL`
