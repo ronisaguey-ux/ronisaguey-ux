@@ -86,7 +86,7 @@ Computer vision: OpenCV, YOLO ONNX, OCR. Browser automation: Puppeteer, CDP.
 
 ## Contact
 
-- Email: business@rs-systems-web.com
-- Site: [rs-systems-web.com](https://rs-systems-web.com)
+- Email: contact@saguey.org
+- Site: [saguey.org](https://saguey.org)
 - Location: South Florida, United States (US Eastern)
 - All repositories: https://github.com/ronisaguey-ux?tab=repositories
