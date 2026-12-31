@@ -26,15 +26,6 @@ in the authorised direction.
 
 `Python` `AST` `Taint` `SARIF` `CycloneDX` `OpSec`
 
-## Flagship: [safety-condom](https://github.com/ronisaguey-ux/safety-condom) - agent guardrail stack
-
-Local guardrail stack for OpenCode agents. A Llama Prompt Guard 2 22M→86M injection cascade screens model inputs,
-a calibrated Merlin classifier scores every proposed tool call, and a stripped-payload LlamaFirewall AlignmentCheck
-judge on DeepSeek V4.1 Flash reviews high-risk calls in tainted sessions. One shared Node daemon, its own OpenCode
-plugin, zero token-condom code changes; every threshold, path, alert route and decision is configurable and logged.
-
-`TypeScript` `ONNX` `LlamaFirewall` `MCP`
-
 ## Flagship: [rust-graph](https://github.com/ronisaguey-ux/rust-graph) - code knowledge graph
 
 Rebuild of Tree-Sitter in Rust: one static binary with zero crates that lexes 43 languages and streams symbols,
@@ -42,6 +33,8 @@ calls, imports and per-function value flow. Byte-deterministic, memory-bounded, 
 every edge is marked extracted or inferred, never guessed.
 
 `Rust` `Static analysis` `Code graph`
+
+![rust-graph CLI — code knowledge graph banner and build output](./assets/rust-graph-cli.gif)
 
 ## Selected projects
 
